@@ -22,7 +22,16 @@ export default defineConfig({
 				},
 				{
 					label: 'Plugins',
-					items: [{ autogenerate: { directory: 'plugins' } }],
+					items: [
+						{
+							label: 'KV',
+							items: [{ autogenerate: { directory: 'plugins/kv' } }],
+						},
+						{
+							label: 'DB',
+							items: [{ autogenerate: { directory: 'plugins/db' } }],
+						},
+					],
 				},
 			],
 		}),

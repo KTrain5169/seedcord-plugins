@@ -1,0 +1,57 @@
+---
+title: Overview
+description: Key-value storage for your bot, backed by Unstorage.
+sidebar:
+  order: 1
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+The KV plugin ([`seedcord-plugin-unstorage`](https://www.npmjs.com/package/seedcord-plugin-unstorage)) wraps [Unstorage](https://unstorage.unjs.io) as a seedcord plugin. Attach it once with the driver of your choice, then read and write typed key-value storage from any handler through `this.core`. Pass one driver for every environment, or a `{ prod, dev }` pair that follows the session's mode — and give any single handler or middleware a storage of its own with the `OverrideUnstorage` decorator.
+
+```ts
+import { UnstorageClass } from 'seedcord-plugin-unstorage'
+
+seedcord.attach('storage', UnstorageClass<string>)
+```
+
+The class takes one type parameter, `TValueType`, which narrows the type of every value you `get()` and `set()`. Attached under the key `storage`, every handler reaches the same instance:
+
+```ts mark={6-7}
+import { SlashHandler, SlashRoute } from '@seedcord/gateway'
+
+@SlashRoute('write_storage')
+export class WriteStorage extends SlashHandler<'write_storage'> {
+    override async execute(): Promise<void> {
+        const storage = this.core.storage.getStorage()
+        await storage.set(this.options.getString('key'), this.options.getString('value'))
+        await this.reply(`Successfully wrote to key "${this.options.getString('key')}"!`)
+    }
+}
+```
+
+Because the bot attached the plugin as `UnstorageClass<string>`, `storage.get()` returns `string | null` here instead of a loose `StorageValue`. Every Unstorage method is available: `get`, `setItem`, `del`, `keys`, `getItems`, and the rest.
+
+:::note
+This plugin is your own storage. It is separate from the framework's built-in `this.kv` records that every plugin already has access to.
+:::
+
+## Install
+
+```sh
+pnpm add seedcord-plugin-unstorage
+```
+
+`unstorage` ships with the plugin. The only peer dependency is `@seedcord/core`.
+
+<CardGrid>
+    <Card title="Attach" icon="setting" href="/plugins/kv/attach/">
+        Drivers, defaults, and one driver per environment.
+    </Card>
+    <Card title="Per-handler overrides" icon="code-branch" href="/plugins/kv/overrides/">
+        Give one handler or middleware a storage of its own.
+    </Card>
+    <Card title="API" icon="open-book" href="/plugins/kv/api/">
+        Lifecycle and the full class reference.
+    </Card>
+</CardGrid>

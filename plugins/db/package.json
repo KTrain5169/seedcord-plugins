@@ -38,13 +38,13 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@prisma/client": "^7.10.1",
-    "@seedcord/core": "^0.14.0",
-    "@types/node": "^26.6.2",
-    "db0": "^0.4.1",
+    "@seedcord/core": "^0.15.0",
+    "@types/node": "^26.6.12",
+    "db0": "^0.4.2",
     "drizzle-orm": "1.0.0-rc.5",
-    "kysely": "^0.29.7",
-    "publint": "^0.3.24",
-    "tsdown": "^0.23.0"
+    "kysely": "^0.29.9",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10"
   },
   "exports": {
     ".": "./dist/index.mjs",

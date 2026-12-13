@@ -15,13 +15,13 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@seedcord/core": "^0.9.0",
-    "@types/node": "^26.6.2",
-    "publint": "^0.3.24",
-    "tsdown": "^0.23.0"
+    "@seedcord/core": "^0.15.0",
+    "@types/node": "^26.6.12",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10"
   },
   "dependencies": {
-    "@types/dockerode": "^4.0.1",
+    "@types/dockerode": "^4.0.2",
     "dockerode": "^5.0.1"
   },
   "exports": {

@@ -20,14 +20,14 @@
   "type": "module",
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@seedcord/core": "^0.14.0",
-    "@types/node": "^26.6.2",
-    "publint": "^0.3.24",
-    "tsdown": "^0.23.0"
+    "@seedcord/core": "^0.15.0",
+    "@types/node": "^26.6.12",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.10"
   },
   "dependencies": {
     "@ktrain5369/seedcord-plugin-utils": "workspace:^",
-    "unstorage": "^1.17.6"
+    "unstorage": "^2.0.0-beta.0"
   },
   "exports": {
     ".": "./dist/index.mjs",

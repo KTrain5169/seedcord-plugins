@@ -1,0 +1,65 @@
+---
+title: Overview
+description: SQL database access for your bot through db0, with optional Drizzle and Kysely integrations.
+sidebar:
+  order: 1
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+The DB plugin ([`seedcord-plugin-db0`](https://www.npmjs.com/package/seedcord-plugin-db0)) wraps [db0](https://github.com/unjs/db0) as a seedcord plugin. Pick a connector for the database of your choice, and attach one of three entrypoints:
+
+| Entrypoint | Import from | What `getDatabase()` returns |
+| --- | --- | --- |
+| Plain db0 | `seedcord-plugin-db0` | A `Database` for raw SQL. |
+| Drizzle ORM | `seedcord-plugin-db0/drizzle` | A Drizzle instance typed to your connector's dialect. |
+| Kysely | `seedcord-plugin-db0/kysely` | A `Kysely` instance typed to your table definitions. |
+
+All three share one constructor shape: the host, a db0 connector (or a `{ prod, dev }` pair picked per environment), and an optional config for the integration.
+
+## Install
+
+```sh
+pnpm add seedcord-plugin-db0
+```
+
+You also need the driver library your connector uses, for example `better-sqlite3` or `pg`. When you use the Drizzle or Kysely entrypoint, install `drizzle-orm` or `kysely` as well — both are optional peer dependencies and are only required for the entrypoint you import.
+
+## Quickstart
+
+```ts
+import { DB0Plugin } from 'seedcord-plugin-db0'
+import sqlite from 'db0/connectors/better-sqlite3'
+
+seedcord.attach('db', DB0Plugin, sqlite({ path: 'data.db' }))
+```
+
+With the plugin attached under the key `db`, every handler reaches the same instance through `this.core.db.getDatabase()`. The pages below cover each entrypoint's usage and API.
+
+## Lifecycle
+
+seedcord calls the plugin like any other:
+
+| Method | When | What it does |
+| --- | --- | --- |
+| `init()` | `StartupPhase.Configuration` | Creates the db0 `Database`, then the ORM client (Drizzle and Kysely entrypoints). |
+| `dispose()` | `ShutdownPhase.Disconnect` | Closes the database connection. |
+
+:::note
+A Prisma entrypoint is planned but not published yet. Only the root, `./drizzle`, and `./kysely` exports exist today.
+:::
+
+<CardGrid>
+    <Card title="Connectors" icon="server" href="/plugins/db/connectors/">
+        Pick a connector, or give dev and prod one each.
+    </Card>
+    <Card title="Plain db0" icon="database" href="/plugins/db/plain/">
+        Raw SQL through db0's <code>Database</code>.
+    </Card>
+    <Card title="Drizzle" icon="code-branch" href="/plugins/db/drizzle/">
+        A Drizzle client typed to your dialect.
+    </Card>
+    <Card title="Kysely" icon="magnifier" href="/plugins/db/kysely/">
+        A Kysely instance typed to your tables.
+    </Card>
+</CardGrid>
