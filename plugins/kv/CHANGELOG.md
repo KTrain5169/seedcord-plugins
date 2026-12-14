@@ -1,5 +1,11 @@
 # seedcord-plugin-unstorage
 
+## 1.4.1
+
+### Patch Changes
+
+- [`f1e6e9e`](https://github.com/KTrain5169/seedcord-plugins/commit/f1e6e9ec7e7cf4eed7282ef66445d2d3ca61a250) Thanks [@KTrain5169](https://github.com/KTrain5169)! - didn't bump peer deps properly
+
 ## 1.4.0
 
 ### Minor Changes
