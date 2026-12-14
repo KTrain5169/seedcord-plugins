@@ -35,7 +35,7 @@
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "@seedcord/core": "^0.14.0",
+    "@seedcord/core": "^0.15.0",
     "unstorage": "^1.17.5"
   },
   "peerDependenciesMeta": {

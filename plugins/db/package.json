@@ -19,7 +19,7 @@
   "license": "MIT",
   "type": "module",
   "peerDependencies": {
-    "@seedcord/core": "^0.14.0",
+    "@seedcord/core": "^0.15.0",
     "db0": "^0.4.1",
     "drizzle-orm": "1.0.0-rc.5",
     "kysely": "^0.29.7"
